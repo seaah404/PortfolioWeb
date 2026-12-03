@@ -601,3 +601,29 @@ if (contributionGrid) {
       status.textContent = 'Calendar unavailable. View contributions using the GitHub profile link above.';
     });
 }
+
+const pilaballDetails = document.querySelector('[data-pilaball-details]');
+const pilaballDialog = document.getElementById('pilaball-dialog');
+
+if (pilaballDetails && pilaballDialog) {
+  pilaballDetails.addEventListener('click', () => pilaballDialog.showModal());
+  pilaballDialog.addEventListener('click', (event) => {
+    if (event.target !== pilaballDialog) return;
+    const bounds = pilaballDialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) pilaballDialog.close();
+  });
+}
+
+document.querySelectorAll('.logo-loop').forEach((strip) => {
+  strip.addEventListener('pointerdown', (event) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    strip.setPointerCapture(event.pointerId);
+    strip.classList.add('is-pressed');
+  });
+  const resume = () => strip.classList.remove('is-pressed');
+  strip.addEventListener('pointerup', resume);
+  strip.addEventListener('pointercancel', resume);
+  strip.addEventListener('lostpointercapture', resume);
+  strip.addEventListener('dragstart', (event) => event.preventDefault());
+});

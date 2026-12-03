@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400..800&display=swap');
 :root {
   --ink: #1b191a;
   --paper: #e9e4e0;
@@ -6,8 +6,8 @@
   --orange: #c45a35;
   --line: rgba(27, 25, 26, 0.18);
   --muted: #716b67;
-  --sans: 'DM Sans', sans-serif;
-  --display: 'Space Grotesk', sans-serif;
+  --sans: 'Manrope', system-ui, sans-serif;
+  --display: var(--sans);
   --mono: 'DM Mono', monospace;
 }
 
@@ -873,8 +873,17 @@ body {
   will-change: transform;
 }
 
-.logo-loop:hover .logo-loop-track {
+.logo-loop.is-pressed .logo-loop-track {
   animation-play-state: paused;
+}
+
+@media (any-hover: hover) {
+  .logo-loop:hover .logo-loop-track { animation-play-state: paused; }
+}
+
+@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+  .loop-logo img { transition: transform .22s ease; }
+  .loop-logo:hover img { transform: scale(1.18); }
 }
 
 .logo-loop-group {
@@ -885,12 +894,32 @@ body {
 }
 
 .loop-logo {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  white-space: nowrap;
-  color: #c7bfba;
+  justify-content: center;
+  min-width: 44px;
+  color: var(--paper);
   font: 600 14px var(--display);
+}
+
+.loop-logo > span {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+@media (any-hover: hover) {
+  .loop-logo:hover > span { opacity: 1; }
+}
+
+@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+  .loop-logo > span { transition: opacity .18s ease; }
 }
 
 .loop-mark {
@@ -1920,6 +1949,7 @@ section[id] {
 
 .showcase-project-grid {
   display: grid;
+  align-items: start;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
   width: min(1000px, 100%);
@@ -1965,6 +1995,13 @@ section[id] {
 .showcase-project-card:hover img {
   filter: grayscale(.35);
   transform: scale(1.025);
+}
+
+.showcase-project-card img.showcase-project-cover {
+  height: auto;
+  object-fit: contain;
+  background: #10120f;
+  filter: none;
 }
 
 .showcase-project-title {
@@ -2575,8 +2612,8 @@ section[id] {
   display: grid;
   grid-auto-flow: column;
   grid-template-rows: repeat(7, auto);
-  grid-template-columns: repeat(var(--contribution-weeks), minmax(9px, 1fr));
-  gap: 3px;
+  grid-template-columns: repeat(var(--contribution-weeks), minmax(0, 1fr));
+  gap: clamp(1px, 0.4vw, 3px);
   width: 100%;
 }
 
@@ -2700,7 +2737,7 @@ main > :is(#home, #about, #education, #projects, #contact), .about-life { scroll
 .ticker { background: var(--selected); color: var(--paper); }
 .ticker span { color: var(--muted); }
 .showcase-tabs, .tech-stack-column, .timeline-logo, .contact-form { background: var(--raised); border-color: var(--line); color: var(--paper); }
-.tech-item, .showcase-project-card, .loop-logo, .contact-form input, .contact-form textarea, .life-tile--blank {
+.tech-item, .showcase-project-card, .contact-form input, .contact-form textarea, .life-tile--blank {
   background: var(--field); border-color: var(--line); color: var(--paper);
 }
 .showcase-tab, .timeline-logo, .timeline-entry-copy h5, .timeline-year,
@@ -2816,3 +2853,39 @@ html[data-theme-transition]::view-transition-new(root) {
 }
 
 html[data-theme-transition]::view-transition-new(root) { z-index: 1; }
+
+.showcase-project-card.pilaball-card { padding-bottom: 11px; }
+.pilaball-card-body { display: grid; gap: 12px; padding: 18px 18px 0; }
+.pilaball-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.pilaball-title-row .showcase-project-title { margin: 0; padding: 0; }
+.pilaball-role { color: var(--muted); font: 600 13px var(--sans); white-space: nowrap; }
+.pilaball-card-body p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.pilaball-actions { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding-top: 11px; }
+.pilaball-card:hover, .pilaball-card:focus-within { background: color-mix(in srgb, var(--field) 95%, var(--paper)); border-color: var(--muted); }
+.pilaball-open { flex: 0 0 44px; display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; }
+.pilaball-open:hover { background: var(--selected); }
+
+.pilaball-details-trigger { min-height: 44px; padding: 8px 0; border: 0; background: none; color: inherit; text-align: left; font: 700 14px var(--sans); cursor: pointer; }
+.pilaball-details-trigger:hover { text-decoration: underline; text-underline-offset: 4px; }
+.pilaball-dialog {
+  width: min(600px, calc(100% - 28px)); max-height: calc(100dvh - 28px); overflow: auto;
+  padding: 0; border: 1px solid var(--line); border-radius: 18px; background: var(--raised); color: var(--paper);
+}
+.pilaball-dialog::backdrop { background: #0009; }
+.pilaball-dialog-header, .pilaball-dialog-body, .pilaball-dialog-footer { padding: clamp(16px, 4vw, 26px); }
+.pilaball-dialog-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); }
+.pilaball-dialog-header h2 { margin: 0; font: 700 26px/1.2 var(--display); }
+.pilaball-dialog-header p, .pilaball-dialog-body p { margin: 8px 0 0; color: var(--muted); line-height: 1.65; }
+.pilaball-close { width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--field); color: var(--paper); font-size: 24px; cursor: pointer; }
+.pilaball-close:hover { background: var(--selected); }
+.pilaball-dialog-body h3 { margin: 0; font-size: 16px; }
+.pilaball-dialog-body p + h3 { margin-top: 24px; }
+.pilaball-technologies { display: flex; flex-wrap: wrap; gap: 7px; padding: 0; margin: 10px 0 0; list-style: none; }
+.pilaball-technologies li { padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--field); font-size: 13px; }
+.pilaball-dialog-footer { border-top: 1px solid var(--line); }
+.pilaball-dialog-footer .pilaball-open { display: inline-flex; width: auto; padding: 0 13px; gap: 8px; }
+
+.pilaball-technologies li { display: inline-flex; align-items: center; gap: 6px; }
+.pilaball-tech-mark { display: inline-grid; place-items: center; width: 19px; height: 19px; border-radius: 4px; font: 700 10px var(--sans); }
+.pilaball-tech-js { background: #f7df1e; color: #191919; }
+.pilaball-tech-next { background: var(--paper); color: var(--ink); border-radius: 50%; }
