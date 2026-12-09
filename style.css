@@ -1,6 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400..800&display=swap');
 
-/* Monochrome portfolio themes */
 :root {
   color-scheme: dark;
   --ink: #171717;
@@ -333,7 +332,6 @@ section[id] { scroll-margin-top: 100px; }
   .fact { font-size: 12px; }
 }
 
-/* Camera Roll gallery */
 .life-content {
   display: grid;
   gap: clamp(24px, 4vw, 48px);
@@ -564,7 +562,6 @@ section[id] { scroll-margin-top: 100px; }
   .showcase-tab { transition: none; }
 }
 
-/* Hero greeting styled after the supplied reference */
 .hero h1 .hero-greeting {
   color: var(--rust);
 }
@@ -574,7 +571,6 @@ section[id] { scroll-margin-top: 100px; }
   line-height: 1.75;
 }
 
-/* Separate the About section from the profile area above it */
 .about-section {
   padding-top: 52px;
   width: 100%;
@@ -646,7 +642,6 @@ section[id] { scroll-margin-top: 100px; }
 }
 .logo-loop .loop-mark-image { width: 42px; height: 42px; }
 
-/* Manually supplied student-tool logo images */
 .tool-logo-image {
   display: block;
   flex: 0 0 52px;
@@ -676,7 +671,6 @@ section[id] { scroll-margin-top: 100px; }
   align-items: stretch;
 }
 
-/* Contact form styled after the supplied reference */
 .contact-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(300px, 440px);
@@ -883,7 +877,6 @@ section[id] { scroll-margin-top: 100px; }
 .contribution-day[data-level="4"] { background: #56d364; }
 .contribution-status { margin: 0; padding: 8px; }
 
-/* Portfolio navigation */
 .portfolio-nav {
   position: fixed;
   top: max(12px, env(safe-area-inset-top));
