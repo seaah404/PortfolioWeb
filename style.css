@@ -1,6 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400..800&display=swap');
 
-/* Monochrome portfolio themes */
 :root {
   color-scheme: dark;
   --ink: #171717;
@@ -244,7 +243,6 @@ h2 {
   }
 }
 
-/* Continuous logo loop beneath the skill cards */
 .logo-loop {
   margin-top: 42px;
   padding: 20px 0;
@@ -320,7 +318,6 @@ h2 {
 }
 section[id] { scroll-margin-top: 100px; }
 
-/* Tablet and narrow-window layout */
 @media (max-width: 900px) {
   .hero { gap: 36px; }
   .about-grid { gap: 44px; }
@@ -333,7 +330,6 @@ section[id] { scroll-margin-top: 100px; }
   .fact { font-size: 12px; }
 }
 
-/* Camera Roll gallery */
 .life-content {
   display: grid;
   gap: clamp(24px, 4vw, 48px);
@@ -564,7 +560,6 @@ section[id] { scroll-margin-top: 100px; }
   .showcase-tab { transition: none; }
 }
 
-/* Hero greeting styled after the supplied reference */
 .hero h1 .hero-greeting {
   color: var(--rust);
 }
@@ -574,7 +569,6 @@ section[id] { scroll-margin-top: 100px; }
   line-height: 1.75;
 }
 
-/* Separate the About section from the profile area above it */
 .about-section {
   padding-top: 52px;
   width: 100%;
@@ -586,7 +580,6 @@ section[id] { scroll-margin-top: 100px; }
 }
 .showcase-header h2 { letter-spacing: -0.01em; }
 
-/* Tech Stack: programming on the left, student tools on the right */
 .tech-stack-layout {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -646,7 +639,6 @@ section[id] { scroll-margin-top: 100px; }
 }
 .logo-loop .loop-mark-image { width: 42px; height: 42px; }
 
-/* Manually supplied student-tool logo images */
 .tool-logo-image {
   display: block;
   flex: 0 0 52px;
@@ -676,7 +668,6 @@ section[id] { scroll-margin-top: 100px; }
   align-items: stretch;
 }
 
-/* Contact form styled after the supplied reference */
 .contact-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(300px, 440px);
